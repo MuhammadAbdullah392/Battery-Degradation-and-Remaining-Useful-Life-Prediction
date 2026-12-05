@@ -1,0 +1,15 @@
+I used cycling data from four NASA lithium-ion cells (B0005, B0006, B0007 and B0018) to estimate state of health and to predict remaining useful life. 
+All four cells lost capacity steadily, with small temporary jumps that are probably caused by rest periods. 
+Three of them (B0005, B0006 and B0018) reached the end-of-life limit of 1.4 Ah, at cycles 125, 109 and 97. 
+B0007 stayed just above it, so I left it out of the life prediction. Estimating state of health from the discharge curve worked well on cells the model had never seen. 
+Ridge regression reached an R² of 0.98 and an average error of 1.2 % SOH, compared with 8.6 % for a model that just predicts the average. 
+Almost all of this came from one feature, the time the cell spends between 3.8 V and 3.5 V. 
+This time gets shorter as the cell ages, which is consistent with rising resistance, but at a constant current it is also closely tied to the capacity itself, so I do not treat it as proof of a mechanism. 
+Re and Rct grew in all cells and were strongly correlated with capacity loss in three of them (correlations of -0.91 to -0.98). B0018 was the exception, with a weak Rct correlation of -0.24, so its fade is not well explained by resistance alone. 
+For remaining useful life, the LSTM had the lowest average error (19 cycles, against 36 for a linear fit and 46 for an exponential fit), but this came mostly from B0005, where it was off by only 4 cycles while the simple fits were off by 92 and 115. 
+On B0006 and B0018 the simple fits were better. With only three test cells, I see this as a promising result and not a proof that the LSTM is better. 
+The results fit with SEI growth and rising resistance as the main causes of fade, but cycling data alone cannot confirm a mechanism, and I could not say anything about lithium plating. 
+
+
+The main limits are the small number of cells, the room-temperature conditions, the noisy incremental capacity curves, and the capacity jumps that make forecasting harder. 
+In future work I would test on more cells and temperatures, add uncertainty to the predictions, and use the full discharge curve.
