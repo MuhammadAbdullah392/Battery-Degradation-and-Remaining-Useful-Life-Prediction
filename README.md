@@ -6,4 +6,4 @@ I used charge/discharge cycling data from lithium-ion cells to
 
 The results are then linked to degradation mechanisms such as SEI growth and loss of active material.
 
-** NASA Prognostics Center of Excellence (PCoE) Li-ion battery aging dataset, cells B0005, B0006, B0007 and B0018 (18650 cells, 2 Ah rated capacity, room temperature, 2 A discharge). **
+( NASA Prognostics Center of Excellence (PCoE) Li-ion battery aging dataset, cells B0005, B0006, B0007 and B0018 (18650 cells, 2 Ah rated capacity, room temperature, 2 A discharge).
